@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+
+/* XF35H: RGB dos analogicos (MCU na UART2, so TX no GPIO2_B4) */
+
+&{/joypad} {
+	/* GPIO2_B4 e o TX do MCU neste aparelho, nao o enable do mux */
+	amux-en-gpios;
+};
+
+&pinctrl {
+	uart2-rgb {
+		uart2_rgb_tx: uart2-rgb-tx {
+			rockchip,pins = <2 12 2 &pcfg_pull_up>;
+		};
+	};
+};
+
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart2_rgb_tx>;
+	status = "okay";
+};
+
+/* fone: o mipi-panel.dtbo marca o detector como ativo em nivel baixo, o que
+ * deixa a troca fone/alto-falante invertida no Arch R */
+&{/rk817-sound-amplified} {
+	simple-audio-card,hp-det-gpio = <&gpio2 22 0>;
+};

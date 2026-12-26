@@ -1,0 +1,7 @@
+#!/bin/sh
+# Coloca o app no menu Ports e liga o RGB no modo salvo
+PORTS=/storage/roms/ports
+mkdir -p "$PORTS" /storage/.config
+printf '#!/bin/sh\nexec python3 /usr/share/rgb-xf35h/rgb_app.py > /storage/.config/rgb-app.log 2>&1\n' > "$PORTS/RGB Control.sh"
+chmod +x "$PORTS/RGB Control.sh"
+sh /usr/share/rgb-xf35h/rgb.sh

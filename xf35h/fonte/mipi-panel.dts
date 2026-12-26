@@ -1,0 +1,289 @@
+/dts-v1/;
+
+/ {
+
+	fragment@0 {
+		target-path = "/";
+
+		__overlay__ {
+
+			dsi@ff450000 {
+
+				panel@0 {
+					compatible = "archr,generic-dsi";
+					panel_description = "G size=153,85 delays=20,20,20,120,20 format=rgb888 lanes=4 flags=0xe03\0M clock=30000 horizontal=640,150,50,150 vertical=480,20,6,12 default=1\0M clock=30000 horizontal=640,150,61,150 vertical=480,20,88,12\0M clock=30000 horizontal=640,150,60,150 vertical=480,20,88,12\0M clock=30010 horizontal=640,150,72,150 vertical=480,20,81,12\0M clock=30130 horizontal=640,150,60,150 vertical=480,20,12,12\0M clock=35920 horizontal=640,150,74,135 vertical=480,20,90,12\0M clock=31080 horizontal=640,150,76,135 vertical=480,20,6,12\0M clock=30420 horizontal=640,150,50,135 vertical=480,20,8,12\0M clock=30560 horizontal=640,150,51,135 vertical=480,20,9,12\0M clock=45250 horizontal=640,150,81,135 vertical=480,20,84,12\0M clock=45630 horizontal=640,150,50,135 vertical=480,20,8,12\0M clock=60840 horizontal=640,150,50,135 vertical=480,20,8,12\0I seq=b9f11283\0I seq=b1000000da80\0I seq=b2001370\0I seq=b31010282803ff00000000\0I seq=b480\0I seq=b50a0a\0I seq=b68282\0I seq=b82662f063\0I seq=ba338105f90e0e2000000000000000442500900a0000014f01000037\0I seq=bc47\0I seq=bf021100\0I seq=c0737350500000125000\0I seq=c15300323277d1cccc77773333\0I seq=c68200bfff00ff\0I seq=c7b8000a000000\0I seq=c810401e02\0I seq=cc0b\0I seq=e000070d37353f4144060c0d0f111012141a00070d37353f4144060c0d0f111012141a\0I seq=e307070b0b0b0b00000000ff00c010\0I seq=e9c810020000b0b11131232880b0b127080004020000000004020000008888ba60240888888888888888ba713518888888888800000001000000000000000000\0I seq=ea970a820203070000000000008188ba17538888888888888088ba0642888888888888230000028000000000000000000000000000000000000000000000\0I seq=efffff01\0I seq=11 wait=0xc8\0I seq=29 wait=0x14";
+					reset-gpios = <0xffffffff 0x0f 0x01>;
+					enable-gpios = <0xffffffff 0x0d 0x00>;
+					uboot-prepare-delay-ms = <0x140>;
+					uboot-reset-delay-ms = <0x240>;
+					uboot-init-delay-ms = <0x140>;
+					uboot-enable-delay-ms = <0x140>;
+					uboot-disable-delay-ms = <0x140>;
+					uboot-unprepare-delay-ms = <0x14>;
+				};
+			};
+
+			pinctrl {
+
+				gpio-lcd {
+
+					lcd-rst {
+						rockchip,pins = <0x03 0x0f 0x00 0xffffffff>;
+					};
+				};
+			};
+
+			i2c@ff180000 {
+
+				pmic@20 {
+
+					codec {
+						spk-mute-delay-ms = <0x32>;
+					};
+				};
+			};
+
+			gpio-leds {
+				archr,leds-unverified;
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+
+		__overlay__ {
+
+			adc-keys {
+				status = "okay";
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			invert-absx = <0x01>;
+			invert-absy = <0x01>;
+			joypad-vendor = <0x01>;
+			amux-a-gpios = <0xffffffff 0x10 0x01>;
+			amux-b-gpios = <0xffffffff 0x0f 0x01>;
+			button-adc-deadzone = <0x40>;
+			button-adc-fuzz = <0x20>;
+			button-adc-flat = <0x20>;
+			rumble-gpio = <0xffffffff 0x06 0x00>;
+			button-adc-max-step = <0xe1>;
+			abs_x-p-tuning = <0xc8>;
+			abs_x-n-tuning = <0xc8>;
+			abs_y-p-tuning = <0xc8>;
+			abs_y-n-tuning = <0xc8>;
+			abs_rx-p-tuning = <0xc8>;
+			abs_rx-n-tuning = <0xc8>;
+			abs_ry-p-tuning = <0xc8>;
+			abs_ry-n-tuning = <0xc8>;
+
+			sw1 {
+				gpios = <0xffffffff 0x16 0x01>;
+			};
+
+			sw2 {
+				gpios = <0xffffffff 0x17 0x01>;
+			};
+
+			sw3 {
+				gpios = <0xffffffff 0x14 0x01>;
+			};
+
+			sw4 {
+				gpios = <0xffffffff 0x15 0x01>;
+			};
+
+			sw5 {
+				gpios = <0xffffffff 0x10 0x01>;
+			};
+
+			sw6 {
+				gpios = <0xffffffff 0x11 0x01>;
+			};
+
+			sw7 {
+				gpios = <0xffffffff 0x13 0x01>;
+			};
+
+			sw8 {
+				gpios = <0xffffffff 0x12 0x01>;
+			};
+
+			sw11 {
+				gpios = <0xffffffff 0x0e 0x01>;
+			};
+
+			sw12 {
+				gpios = <0xffffffff 0x0d 0x01>;
+			};
+
+			sw13 {
+				gpios = <0xffffffff 0x0a 0x01>;
+			};
+
+			sw15 {
+				gpios = <0xffffffff 0x0d 0x01>;
+			};
+
+			sw16 {
+				gpios = <0xffffffff 0x0b 0x01>;
+			};
+
+			sw19 {
+				gpios = <0xffffffff 0x18 0x01>;
+			};
+
+			sw20 {
+				gpios = <0xffffffff 0x0c 0x01>;
+			};
+
+			sw21 {
+				gpios = <0xffffffff 0x0e 0x01>;
+			};
+
+			sw22 {
+				gpios = <0xffffffff 0x19 0x01>;
+			};
+		};
+	};
+
+	fragment@3 {
+		target-path = "/";
+
+		__overlay__ {
+
+			audio-amplifier {
+				enable-gpios = <0xffffffff 0x07 0x00>;
+			};
+
+			pinctrl {
+
+				speaker {
+
+					spk-amp-enable-h {
+						rockchip,pins = <0x03 0x07 0x00 0xffffffff>;
+					};
+				};
+
+				headphone {
+
+					hp-det {
+						rockchip,pins = <0x02 0x16 0x00 0xffffffff>;
+					};
+				};
+			};
+
+			rk817-sound-amplified {
+				status = "okay";
+				simple-audio-card,hp-det-gpio = <0xffffffff 0x16 0x01>;
+			};
+
+			rk817-sound {
+				status = "disabled";
+			};
+		};
+	};
+
+	fragment@4 {
+		target-path = "/";
+
+		__overlay__ {
+
+			pinctrl {
+
+				sdio-pwrseq {
+
+					wifi-enable-h {
+						rockchip,pins = <0x00 0x02 0x00 0xffffffff>;
+						phandle = <0x01>;
+					};
+
+					wifi-host-wake-l {
+						rockchip,pins = <0x00 0x05 0x00 0xffffffff>;
+						phandle = <0x02>;
+					};
+				};
+			};
+
+			sdio-pwrseq {
+				compatible = "mmc-pwrseq-simple";
+				pinctrl-names = "default";
+				pinctrl-0 = <0x01>;
+				post-power-on-delay-ms = <0x7d0>;
+				reset-gpios = <0xffffffff 0x02 0x01>;
+				phandle = <0x03>;
+			};
+		};
+	};
+
+	fragment@5 {
+		target = <0xffffffff>;
+
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			bus-width = <0x04>;
+			disable-wp;
+			max-frequency = <0x2faf080>;
+			keep-power-in-suspend;
+			mmc-pwrseq = <0x03>;
+			no-mmc;
+			no-sd;
+			cap-sdio-irq;
+			non-removable;
+			supports-sdio;
+			supports-rk912;
+			status = "okay";
+
+			wifi@1 {
+				reg = <0x01>;
+				interrupt-names = "host-wake";
+				interrupt-parent = <0xffffffff>;
+				interrupts = <0x05 0x04>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x02>;
+			};
+		};
+	};
+
+	__fixups__ {
+		gpio3 = "/fragment@0/__overlay__/dsi@ff450000/panel@0:reset-gpios:0\0/fragment@2/__overlay__/sw1:gpios:0\0/fragment@2/__overlay__/sw2:gpios:0\0/fragment@2/__overlay__/sw3:gpios:0\0/fragment@2/__overlay__/sw4:gpios:0\0/fragment@2/__overlay__/sw5:gpios:0\0/fragment@2/__overlay__/sw6:gpios:0\0/fragment@2/__overlay__/sw7:gpios:0\0/fragment@2/__overlay__/sw8:gpios:0\0/fragment@2/__overlay__/sw13:gpios:0\0/fragment@2/__overlay__/sw15:gpios:0\0/fragment@2/__overlay__/sw16:gpios:0\0/fragment@2/__overlay__/sw19:gpios:0\0/fragment@2/__overlay__/sw20:gpios:0\0/fragment@2/__overlay__/sw21:gpios:0\0/fragment@2/__overlay__/sw22:gpios:0\0/fragment@2/__overlay__:rumble-gpio:0\0/fragment@3/__overlay__/audio-amplifier:enable-gpios:0";
+		pcfg_pull_none = "/fragment@0/__overlay__/pinctrl/gpio-lcd/lcd-rst:rockchip,pins:12\0/fragment@3/__overlay__/pinctrl/speaker/spk-amp-enable-h:rockchip,pins:12\0/fragment@4/__overlay__/pinctrl/sdio-pwrseq/wifi-enable-h:rockchip,pins:12";
+		gpio0 = "/fragment@0/__overlay__/dsi@ff450000/panel@0:enable-gpios:0\0/fragment@4/__overlay__/sdio-pwrseq:reset-gpios:0\0/fragment@5/__overlay__/wifi@1:interrupt-parent:0";
+		joypad = "/fragment@2:target:0";
+		gpio2 = "/fragment@2/__overlay__:amux-a-gpios:0\0/fragment@2/__overlay__:amux-b-gpios:0\0/fragment@2/__overlay__/sw11:gpios:0\0/fragment@2/__overlay__/sw12:gpios:0\0/fragment@3/__overlay__/rk817-sound-amplified:simple-audio-card,hp-det-gpio:0";
+		pcfg_pull_up = "/fragment@3/__overlay__/pinctrl/headphone/hp-det:rockchip,pins:12";
+		pcfg_pull_down = "/fragment@4/__overlay__/pinctrl/sdio-pwrseq/wifi-host-wake-l:rockchip,pins:12";
+		sdio = "/fragment@5:target:0";
+	};
+
+	__local_fixups__ {
+
+		fragment@4 {
+
+			__overlay__ {
+
+				sdio-pwrseq {
+					pinctrl-0 = <0x00>;
+				};
+			};
+		};
+
+		fragment@5 {
+
+			__overlay__ {
+				mmc-pwrseq = <0x00>;
+
+				wifi@1 {
+					pinctrl-0 = <0x00>;
+				};
+			};
+		};
+	};
+};
