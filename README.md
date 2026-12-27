@@ -1,3 +1,13 @@
+## Versão para XiFan XF35H (não oficial)
+
+RGB dos analógicos, som/fone e PPSSPP corrigidos.
+
+- [Baixar a ROM](https://github.com/Rhada84/Arch-R-xf35h/releases/tag/xf35h-v1.0)
+- [Detalhes e como gerar a imagem](xf35h/README.md)
+
+**Use somente no XF35H.**
+
+---
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="distributions/ArchR/logos/archeros-logo-white.svg">
